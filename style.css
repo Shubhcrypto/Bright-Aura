@@ -254,3 +254,22 @@ footer{border-top:1px solid var(--line);padding:72px 0 110px;overflow:hidden}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+/* Remark textarea — match other form fields */
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #dbe7f5;
+  border-radius: 14px;
+  background: #fbfdff;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  resize: vertical;
+  min-height: 96px;
+}
+.field textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
