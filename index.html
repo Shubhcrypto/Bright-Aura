@@ -264,12 +264,12 @@
       <form id="quoteForm">
         <div class="row">
           <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" placeholder="Full name"></div>
-          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ \-]{10,15}" title="Enter a valid phone number (10 to 15 digits)" placeholder="10-digit mobile"></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ \-]{10,15}" title="Enter a valid phone number (10 to 15 digits)" placeholder="10-digit mobile"></div>  
         </div>
         <div class="field"><label for="city">City</label><input id="city" name="city" required autocomplete="address-level2" placeholder="Your city"></div>
         <div class="row">
-          <div class="field"><label for="product">Product</label>
-            <select id="product" name="product" required>
+          <div class="field"><label for="product">Product (optional)</label>
+            <select id="product" name="product">
               <option value="">Choose a light</option>
               <option>Street Light</option>
               <option>Flood Light</option>
@@ -280,6 +280,7 @@
           </div>
           <div class="field"><label for="qty">Quantity</label><input id="qty" name="qty" type="number" min="1" required inputmode="numeric" placeholder="e.g. 20"></div>
         </div>
+        <div class="field"><label for="remark">Remark (optional)</label><textarea id="remark" name="remark" rows="3" maxlength="500" placeholder="Anything else? e.g. wattage, delivery time, bulk order..."></textarea></div>
         <button type="submit" class="btn btn-primary">Send enquiry on WhatsApp</button>
         <p class="note">WhatsApp opens with your details filled in. Press send there to reach us.</p>
       </form>
