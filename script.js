@@ -2,8 +2,8 @@
    SETTINGS — fill in your numbers here (only place needed)
    ========================================================= */
 const CONFIG = {
-  phone:    "[YOUR MOBILE NUMBER]",   // shown on page and used for Call. Example: "+91 98XXXXXXXX"
-  whatsapp: "[YOUR MOBILE NUMBER]"    // with country code, e.g. "9198XXXXXXXX"
+  phone:    "[+917218445343]",   // shown on page and used for Call. Example: "+91 98XXXXXXXX"
+  whatsapp: "[+917218445343]"    // with country code, e.g. "9198XXXXXXXX"
 };
 
 document.documentElement.classList.add('js');
