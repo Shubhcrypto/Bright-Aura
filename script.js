@@ -38,11 +38,7 @@ $$('[data-call]').forEach(a => {
 });
 
 /* ===== QUOTE FORM ===== */
-$('#quoteForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  openWhatsApp(`Hello Bright Aura, I need a quote.\n\nName: ${d.name}\nPhone: ${d.phone}\nCity: ${d.city}\nProduct: ${d.product}\nQuantity: ${d.qty}`);
-});
+
 $$('[data-product]').forEach(b => b.addEventListener('click', () => $('#product').value = b.dataset.product));
 
 /* ===== NAVBAR ===== */
