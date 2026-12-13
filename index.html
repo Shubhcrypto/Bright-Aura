@@ -316,36 +316,30 @@
 </svg>
 
 <!-- ===== 3D LIBRARY (Three.js) ===== -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<script src="script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseClient = window.supabase.createClient(
     'https://wdbkrglezfhjnnoqlmvy.supabase.co',
     'sb_publishable__kgE_e_VzTHElelwQHOZBQ_nAePNCx9'
   );
 
-  // Call this from your Get a Quote form submit button.
-  // Example: saveEnquiry({ name, phone, city, product, quantity })
-  async function saveEnquiry({ name, phone, city, product, quantity }) {
-    name = String(name || '').trim(); phone = String(phone || '').trim();
-    if (!name || phone.length < 7) { alert('Please enter your name and a valid phone number.'); return false; }
-    const qty = parseInt(quantity, 10);
+  document.getElementById('quoteForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const qty = parseInt(v('qty'), 10);
     const { error } = await supabaseClient.from('enquiries').insert([{
-      name, phone,
-      city: String(city || '').trim() || null,
-      product: String(product || '').trim() || null,
-      quantity: Number.isFinite(qty) && qty > 0 ? qty : null
+      name: v('name'),
+      phone: v('phone'),
+      city: v('city') || null,
+      product: v('product') || null,
+      quantity: Number.isFinite(qty) && qty > 0 ? qty : null,
+      remark: v('remark') || null
     }]);
-    if (error) { alert('Could not send. Please call / WhatsApp us.'); console.error(error); return false; }
+    if (error) { alert('Could not send: ' + error.message); return; }
     alert('Thank you! Your enquiry is sent. We will contact you soon.');
-    return true;
-  }
+    this.reset();
+  });
 </script>
-  </script>   <!-- Part 2 code ends here -->
-
-<script>
   document.getElementById('quoteForm').addEventListener('submit', async function (e) {
     ... (new script from point 3) ...
   });
