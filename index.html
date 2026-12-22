@@ -308,5 +308,30 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script src="script.js"></script>
+  <script>
+const WHATSAPP_NUMBER = "917218445343";
+
+document.getElementById("quoteForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const form = e.target;
+  const val = (...keys) => {
+    for (const k of keys) {
+      const el = form.querySelector(`[name="${k}"]`) || document.getElementById(k);
+      if (el && el.value) return el.value.trim();
+    }
+    return "-";
+  };
+  const msg =
+`New Enquiry - Bright Aura
+--------------------------
+Name: ${val("name")}
+Phone: ${val("phone", "mobile")}
+City: ${val("city")}
+Product: ${val("product")}
+Quantity: ${val("quantity", "qty")}
+Remark: ${val("remark", "message")}`;
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+});
+</script>
 </body>
 </html>
